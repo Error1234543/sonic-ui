@@ -94,9 +94,63 @@ section.content{padding:66px 0}.section-head{display:flex;flex-direction:column;
 @media(min-width:1024px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.course{min-height:232px}}
 @media(max-width:639px){.section-title-shape{border-radius:19px 7px 19px 7px}.course{min-height:200px}.course:after{right:-25px}.course-icon{transform:perspective(500px) rotateX(8deg) rotateY(-8deg)}}
 @media(prefers-reduced-motion:reduce){.course.reveal{opacity:1;transform:none;transition:none}}
+
+/* Refined hero — editorial typography and layered study visual */
+.hero-refresh{position:relative;gap:clamp(28px,5vw,66px);padding-top:clamp(48px,8vw,88px);padding-bottom:clamp(48px,7vw,76px)}
+.hero-copy{min-width:0;position:relative;z-index:2}
+.hero-kicker{display:inline-flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid #d7e4cf;border-radius:999px;background:#ffffffa8;color:#456b2c;font-size:10px;font-weight:900;letter-spacing:1.35px;box-shadow:0 5px 16px #233e2508}
+.hero-kicker i{font-style:normal;color:#9aae8d}
+.kicker-dot{width:7px;height:7px;border-radius:50%;background:#8fc64c;box-shadow:0 0 0 4px #8fc64c24}
+.hero-refresh .hero-title-box{margin:25px 0 19px}
+.hero-refresh h1{font-size:clamp(47px,10.5vw,82px);line-height:1.01;letter-spacing:-.075em;font-weight:800}
+.hero-rank{color:#67963b}
+.hero-future{position:relative;display:inline-block}
+.hero-future:after{content:"";position:absolute;left:2px;right:8%;bottom:-5px;height:5px;border-radius:5px;background:linear-gradient(90deg,#b8f36a,#d8e9c8);transform:rotate(-1.5deg)}
+.hero-refresh .hero-description{max-width:490px;margin:24px 0 0;padding-left:16px;border-left:2px solid #b8d99a;color:#647162;font-size:clamp(13px,1.35vw,15px);line-height:1.9}
+.hero-refresh .actions{flex-direction:row;align-items:center;flex-wrap:wrap;gap:11px;margin-top:27px}
+.hero-refresh .actions .btn{min-height:48px;padding:14px 19px;gap:10px}
+.hero-refresh .btn.primary{background:#18251a;box-shadow:0 9px 20px #17251a24}
+.hero-refresh .btn.primary span{font-size:16px;line-height:1;transition:transform .25s}
+.hero-refresh .btn.primary:hover span{transform:translate(3px,-3px)}
+.hero-refresh .btn.secondary{background:#ffffffa8;border-color:#dce6d7}
+.join-dot{width:7px;height:7px;border-radius:50%;background:#83b84c;box-shadow:0 0 0 4px #83b84c20}
+.hero-refresh .hero-note{display:flex;align-items:center;gap:8px;margin-top:25px;color:#71806c;font-size:9px;letter-spacing:1.1px}
+.hero-note>span{color:#75a63d;font-size:15px}.hero-note b{color:#a4b39c}
+.hero-art-refresh{height:clamp(310px,40vw,455px);border-radius:32px;background:linear-gradient(145deg,#e5f2d9 0%,#e9f1e7 48%,#dce9f5 100%);border:1px solid #ffffffd9;box-shadow:0 25px 65px #2e49231a,inset 0 1px 0 #fff}
+.hero-art-refresh:before{width:280px;height:280px;right:-85px;top:-125px;background:#c4eb9a;opacity:.8}
+.hero-art-refresh:after{width:240px;height:240px;left:-100px;bottom:-135px;border-color:#7ca66a44;box-shadow:0 0 0 30px #ffffff20,0 0 0 65px #ffffff16}
+.art-orbit{position:absolute;z-index:1;border:1px solid #789b6b35;border-radius:50%;pointer-events:none}
+.orbit-one{width:290px;height:290px;transform:scaleX(1.25) rotate(-25deg)}
+.orbit-two{width:225px;height:225px;transform:scaleX(1.25) rotate(35deg);border-style:dashed;opacity:.65}
+.hero-art-refresh .art-card{width:min(340px,76%);min-height:230px;padding:23px 24px;border-radius:25px;background:linear-gradient(145deg,#ffffffd9,#f9fcf4b8);border:1px solid #ffffff;box-shadow:0 24px 55px #34532a2b,0 4px 12px #34532a12;transform:rotate(-3deg);animation:heroCardFloat 6s ease-in-out infinite}
+.hero-art-refresh .art-top{color:#74836c;font-size:8px;letter-spacing:1.3px}
+.art-top i,.art-bottom i{font-style:normal;color:#a3b49b}
+.hero-art-refresh .art-mark{background:#b8f36a;border-radius:12px;box-shadow:0 5px 12px #8abf4c40}
+.art-main{padding:18px 0 16px}
+.art-overline{font-size:8px;font-weight:900;letter-spacing:1.7px;color:#79946a}
+.hero-art-refresh .art-card h3{font-size:clamp(37px,6vw,49px);line-height:.98;letter-spacing:-.075em;margin:12px 0}
+.hero-art-refresh .art-card h3 em{font-style:normal;color:#6e9d3c}
+.hero-art-refresh .art-card p{font-size:11px;color:#64715f}
+.hero-art-refresh .art-bottom{border-top:1px solid #52634a20;color:#64765b;font-size:8px;letter-spacing:1.1px}
+.hero-art-refresh .art-bottom b{background:#1b2b1d;box-shadow:0 5px 10px #17251a20}
+.hero-art-label{position:absolute;z-index:3;top:25px;left:25px;display:flex;align-items:center;gap:8px;font-size:8px;font-weight:900;letter-spacing:1.4px;color:#64775b}
+.label-icon{display:grid;place-items:center;width:23px;height:23px;border-radius:8px;background:#ffffffa8;color:#689344}
+.hero-float{position:absolute;z-index:4;display:flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid #ffffffdc;border-radius:13px;background:#ffffffd9;backdrop-filter:blur(14px);box-shadow:0 12px 25px #30472b20;animation:floatChip 5s ease-in-out infinite}
+.hero-float b{display:block;font-size:8px;letter-spacing:.7px;color:#263a25}
+.hero-float small{display:block;margin-top:2px;font-size:8px;color:#71806c}
+.float-symbol{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#e8f3df;color:#5b8737;font-size:14px}
+.float-left{left:0;bottom:58px}.float-right{right:0;top:95px;animation-delay:-2.5s}
+.float-right .float-symbol{background:#eee9ff;color:#8267b0}
+.hero-art-index{position:absolute;z-index:2;right:22px;bottom:18px;color:#788875;font-size:8px;font-weight:900;letter-spacing:1.3px}
+.hero-art-index span{color:#9dbd7e;margin:0 5px}
+@keyframes heroCardFloat{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-1.5deg) translateY(-7px)}}
+@keyframes floatChip{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@media(min-width:1024px){.hero-refresh{grid-template-columns:1.08fr .92fr}.hero-refresh h1{font-size:clamp(70px,6.2vw,86px)}}
+@media(max-width:639px){.hero-refresh{padding-top:43px;gap:32px}.hero-refresh h1{font-size:clamp(44px,12.1vw,62px);letter-spacing:-.075em}.hero-refresh .hero-title-box{margin:23px 0 16px}.hero-refresh .hero-description{font-size:13px;line-height:1.8;margin-top:20px}.hero-refresh .actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:23px}.hero-refresh .actions .btn{width:100%;justify-content:center}.hero-refresh .hero-note{font-size:8px;letter-spacing:.8px;flex-wrap:wrap}.hero-art-refresh{height:320px;border-radius:25px}.hero-art-refresh .art-card{width:74%;min-height:208px;padding:18px}.hero-art-refresh .art-card h3{font-size:39px}.hero-art-label{top:16px;left:16px}.float-left{left:3px;bottom:42px}.float-right{right:3px;top:68px}.hero-float{padding:8px 10px;gap:7px}.hero-art-index{right:14px;bottom:13px;font-size:7px}}
+@media(prefers-reduced-motion:reduce){.hero-art-refresh .art-card,.hero-float{animation:none}}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#"><span class="brand-logo">✳</span><span>PrepGrid<span>Hub</span>®</span></a><button class="menu" id="menu" aria-label="Open menu">☰</button><nav class="navlinks" id="nav"><a href="#study">STUDY LIBRARY</a><a href="#community">COMMUNITY</a><a href="#about">ABOUT</a><a class="nav-cta" href="https://t.me/PrepGridhub" target="_blank" rel="noopener">CONTACT ↗</a></nav></div></header>
-<main><section class="wrap hero"><div><div class="eyebrow">JEE & NEET · GUJARATI</div><div class="hero-title-box"><h1>Your Dream.<br><em>Your Rank.</em><br>Your Future.</h1></div><p>Guiding Gujarati students with focused preparation, NCERT-based practice and exam-ready learning resources — all in one place.</p><div class="actions"><a class="btn primary" href="#study">Explore study library ↗</a><a class="btn secondary" href="#community">Join community</a></div><div class="hero-note">LEARN WITH PURPOSE · PRACTICE WITH CONFIDENCE</div></div><div class="hero-art"><div class="art-card"><div class="art-top"><span>PREPGRIDHUB / STUDENT SPACE</span><span class="art-mark">✳</span></div><h3>Build your<br>next rank.</h3><p>Learn with clarity. Practice with purpose. Build confidence, one chapter at a time.</p><div class="art-bottom"><span>JEE + NEET / GUJARATI</span><b>↗</b></div></div></div></section>
+<main><section class="wrap hero hero-refresh"><div class="hero-copy"><div class="hero-kicker"><span class="kicker-dot"></span> JEE & NEET <i>·</i> GUJARATI</div><div class="hero-title-box"><h1>Your Dream.<br><span class="hero-rank">Your Rank.</span><br><span class="hero-future">Your Future.</span></h1></div><p class="hero-description">Guiding Gujarati students with focused preparation, NCERT-based practice and exam-ready learning resources — all in one place.</p><div class="actions"><a class="btn primary" href="#study">Explore study library <span>↗</span></a><a class="btn secondary" href="#community"><span class="join-dot"></span> Join community</a></div><div class="hero-note"><span>✳</span> LEARN WITH PURPOSE <b>·</b> PRACTICE WITH CONFIDENCE</div></div><div class="hero-art hero-art-refresh"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="hero-art-label label-top"><span class="label-icon">✳</span><span>YOUR STUDY SPACE</span></div><div class="art-card"><div class="art-top"><span>PREPGRIDHUB <i>/</i> 2026</span><span class="art-mark">✳</span></div><div class="art-main"><span class="art-overline">SMALL STEPS. BIG GOALS.</span><h3>Build your<br><em>next rank.</em></h3><p>Learn with clarity. Practice with purpose.</p></div><div class="art-bottom"><span>JEE + NEET <i>·</i> GUJARATI</span><b>↗</b></div></div><div class="hero-float float-left"><span class="float-symbol">▤</span><span><b>NCERT</b><small>Concept-first</small></span></div><div class="hero-float float-right"><span class="float-symbol">✓</span><span><b>EXAM READY</b><small>Practice daily</small></span></div><div class="hero-art-index">01 <span>—</span> PREPARE WITH PURPOSE</div></div></section>
 <section class="content wrap" id="study"><div class="section-head"><div><div class="eyebrow">01 / STUDY LIBRARY</div><h2 class="section-title-shape">Find your next<br>study session.</h2></div></div><div class="cards">
 <a class="course" href="#about"><div class="course-top"><span class="course-icon">✦</span><span class="course-num">COLLECTION / 01</span></div><h3>NEET Gujarati</h3><p>Gujarati-medium preparation hub with subject-wise resources and focused study support.</p><div class="course-bottom"><span>EXPLORE COLLECTION</span><b>↗</b></div></a>
 <a class="course" href="#about"><div class="course-top"><span class="course-icon">◈</span><span class="course-num">COLLECTION / 02</span></div><h3>City Test</h3><p>Practice collection for test-based learning, revision and upcoming assessments.</p><div class="course-bottom"><span>VIEW TEST SPACE</span><b>↗</b></div></a>
