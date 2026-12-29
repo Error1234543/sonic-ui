@@ -12,6 +12,48 @@ section.content{padding:56px 0}.section-head{display:flex;flex-direction:column;
 @media(min-width:1024px){.wrap{width:min(1160px,calc(100% - 64px))}.hero{grid-template-columns:1.1fr .9fr;padding:68px 0 55px;gap:48px}.hero h1{font-size:clamp(64px,6.2vw,78px)}.hero-art{height:410px}.art-card{padding:25px 23px 22px 30px}.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.course{min-height:184px}.section-head{margin-bottom:28px}.community{padding:36px}.community-cta{width:auto}}
 @media(max-width:639px){.navlinks{top:64px}.nav-cta{width:100%}.actions .btn{width:100%}.community-cta{width:100%}.art-card{transform:rotate(0)}.hero-title-box{transform:rotate(0)}.copy{text-align:left}}
 
+
+/* Fresh white-glass / square collection system */
+:root{--paper:#fff;--ink:#11140f;--muted:#41463d;--accent-text:#34451b;--line:#c7cec0}
+body{background:radial-gradient(circle at 12% 8%,#eaf3dc 0,transparent 24%),radial-gradient(circle at 88% 40%,#edf0e8 0,transparent 25%),#f7f7f4}
+.brand-logo{border-radius:7px;box-shadow:3px 3px 0 var(--dark)}
+.hero-title-box{border-radius:5px;background:#fff;box-shadow:7px 7px 0 var(--dark);transform:none}
+.hero-title-box:after{content:"";position:absolute;right:12px;top:12px;width:12px;height:12px;background:var(--lime);border:1.5px solid var(--dark);border-radius:2px}
+.hero-art{background:linear-gradient(135deg,#e4f1d4,#d5e9bc);border-radius:5px;box-shadow:7px 7px 0 var(--dark)}
+.art-card{background:rgba(255,255,255,.98);border-radius:4px;box-shadow:5px 5px 0 #171c19;transform:rotate(-1deg)}
+.stats{border:0;gap:10px;padding:12px 0}
+.stat{background:rgba(255,255,255,.88);border:1.5px solid var(--dark);box-shadow:3px 3px 0 var(--dark);padding:13px 12px;border-radius:3px}
+.stat:first-child{padding-left:12px}.stat:last-child{padding-right:12px}
+.stat:nth-child(2){border-radius:12px 3px 12px 3px}.stat:nth-child(3){border-radius:3px 12px 3px 12px}
+.stat strong{color:#11140f}.stat span{color:#41463d}
+.cards{gap:17px}
+.course{isolation:isolate;overflow:visible;min-height:190px;padding:18px 17px 16px;background:rgba(255,255,255,.94)!important;backdrop-filter:blur(12px);border:2px solid #171c19;border-radius:4px;box-shadow:5px 5px 0 #171c19}
+.course:before{height:8px;top:-2px;left:17px;width:62px;border-radius:3px 3px 0 0;background:#fff;border:2px solid #171c19;border-bottom:0;transform:translateY(-7px)}
+.course:after{content:"";position:absolute;z-index:-1;right:12px;top:12px;width:34px;height:34px;border:1.5px solid #171c19;background:#c6f36a;border-radius:3px;opacity:.9}
+.course:nth-child(2){border-radius:13px 3px 13px 3px}
+.course:nth-child(2):before{left:auto;right:17px;border-radius:3px 3px 0 0}
+.course:nth-child(2):after{border-radius:50%;background:#e9e2ff}
+.course:nth-child(3){border-radius:3px 13px 3px 13px}
+.course:nth-child(3):after{background:#e4efff;transform:rotate(45deg);border-radius:2px}
+.course:nth-child(4){border-radius:3px}
+.course:nth-child(4):after{background:#ffe9dc;border-radius:50% 50% 3px 3px}
+.course:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #171c19}
+.course-top{position:relative;z-index:1}
+.course-icon{width:40px;height:40px;background:#fff!important;border:2px solid #171c19;border-radius:4px;color:#11140f}
+.course:nth-child(2) .course-icon{border-radius:50%}
+.course:nth-child(3) .course-icon{border-radius:4px 12px 4px 12px}
+.course:nth-child(4) .course-icon{border-radius:4px;transform:rotate(-5deg)}
+.course-num{color:#41463d}
+.course h3{color:#11140f;font-size:23px;margin-top:20px}
+.course p{color:#41463d}
+.course-bottom{color:#34451b}
+.community{border-radius:5px;box-shadow:7px 7px 0 #171c19}
+.community-cta{border-radius:5px}
+footer{border-top:2px solid #171c19}
+@media(min-width:640px){.stats{gap:13px}.stat{padding:15px 17px}.stat:first-child{padding-left:17px}.stat:last-child{padding-right:17px}.cards{gap:17px}}
+@media(min-width:1024px){.course{min-height:194px}.hero-art{border-radius:5px}.art-card{transform:rotate(-1deg)}}
+@media(max-width:639px){.hero-title-box{transform:none}.art-card{transform:none}.stat{padding:10px 7px}.stat:first-child{padding-left:7px}.stat:last-child{padding-right:7px}.stat strong{font-size:14px}.stat span{font-size:8px}.course{min-height:178px}}
+
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#"><span class="brand-logo">✳</span><span>PrepGrid<span>Hub</span>®</span></a><button class="menu" id="menu" aria-label="Open menu">☰</button><nav class="navlinks" id="nav"><a href="#study">STUDY LIBRARY</a><a href="#community">COMMUNITY</a><a href="#about">ABOUT</a><a class="nav-cta" href="https://t.me/PrepGridhub" target="_blank" rel="noopener">CONTACT ↗</a></nav></div></header>
 <main><section class="wrap hero"><div><div class="eyebrow">JEE & NEET · GUJARATI</div><div class="hero-title-box"><h1>Your Dream.<br><em>Your Rank.</em><br>Your Future.</h1></div><p>Guiding Gujarati students with focused preparation, NCERT-based practice and exam-ready learning resources — all in one place.</p><div class="actions"><a class="btn primary" href="#study">Explore study library ↗</a><a class="btn secondary" href="#community">Join community</a></div><div class="hero-note">LEARN WITH PURPOSE · PRACTICE WITH CONFIDENCE</div></div><div class="hero-art"><div class="art-card"><div class="art-top"><span>PREPGRIDHUB / STUDENT SPACE</span><span class="art-mark">✳</span></div><h3>Build your<br>next rank.</h3><p>Learn with clarity. Practice with purpose. Build confidence, one chapter at a time.</p><div class="art-bottom"><span>JEE + NEET / GUJARATI</span><b>↗</b></div></div></div></section>
