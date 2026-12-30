@@ -274,6 +274,16 @@ linear-gradient(180deg,#414052,#211923 58%,#59414a)}
 .room-label{font-size:7px}
 }
 
+
+/* Face visibility fix: hair frames the face instead of covering it */
+.toon-hair{z-index:4}
+.toon-head{z-index:5}
+.toon-hair-front{z-index:8;top:5%;height:8%}
+.neha-toon .toon-hair{z-index:4}
+.neha-toon .toon-hair-front{z-index:8;top:5%;height:8%}
+.toon-eye{z-index:9}
+.toon-brow,.toon-nose,.toon-mouth{z-index:10}
+
 </style></head>
 <body>
 <main class="hub" id="hub">
@@ -320,7 +330,7 @@ if(s.who==='RAHUL'){r.classList.add('speaking');n.classList.add('listening')}
 if(i===1||i===3||i===4||i===7){n.classList.add('fright');if(i>=4)$('nehaPerson').closest('.call').querySelector('.horror-shadow').classList.add('show')}
 if(i===2||i===5){r.classList.add('concerned')}
 if(i>=3){scene.classList.add('horror-beat');if(i>=6)$('rahulPerson').closest('.call').querySelector('.horror-shadow').classList.add('show')}
-progress.style.width=((i+1)/scenes.length*100)+'%';s.act();if(i===3||i===8)sound(58,.7);if(i<scenes.length-1){timers.push(setTimeout(()=>show(i+1),durations[i]))}else{playing=false;timers.push(setTimeout(()=>{speaker.textContent='';line.textContent='';},1200))}}
+progress.style.width=((i+1)/scenes.length*100)+'%';s.act();if(i===3||i===8)sound(58,.7);if(i<scenes.length-1){timers.push(setTimeout(()=>show(i+1),durations[i]))}else{playing=false;scene.classList.add('final-beat')}}
 function reset(){clear();playing=true;index=0;progress.style.width='0';$('shadow').classList.remove('show');$('nehaDoor').classList.remove('opening');$('rahulDoor').classList.remove('opening');$('nehaPerson').className='toon neha-toon';$('rahulPerson').className='toon rahul-toon';scene.classList.remove('dark','knock','flash','horror-beat','door-beat','final-beat');document.querySelectorAll('.horror-shadow').forEach(x=>x.classList.remove('show'));show(0)}
 $('play').addEventListener('click',async()=>{player.classList.add('open');document.body.style.overflow='hidden';try{if(player.requestFullscreen)await player.requestFullscreen({navigationUI:'hide'})}catch(e){}try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('portrait')}catch(e){}sound(65,.4);reset()});
 player.addEventListener('click',()=>{if(!playing){sound(65,.4);reset()}});
