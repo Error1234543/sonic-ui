@@ -371,6 +371,61 @@ linear-gradient(90deg,#09070d 0 10%,#211820 10% 12%,#34242c 12% 88%,#110c13 88% 
 @keyframes figure-sway{from{transform:skewX(-2deg)}to{transform:skewX(3deg)}}
 @media(max-width:560px){.toon-phone{width:19%;height:20%;top:68%}}
 
+
+/* REEL DIRECTOR PASS — room establishing shots, cinematic door inserts, no fake identity */
+.cinema-cut{z-index:13}
+.cinema-cut.active{opacity:1;visibility:visible}
+.cut-room{background:linear-gradient(180deg,#18121c 0%,#100b13 58%,#050408 100%)}
+.cut-wall{inset:0 0 24%;background:
+ radial-gradient(ellipse at 50% 18%,#79616c55,transparent 36%),
+ linear-gradient(90deg,#0a080e 0 5%,#251a25 5% 8%,#382832 8% 92%,#120d15 92% 100%)}
+.cut-room:before{content:"";position:absolute;z-index:1;left:4%;right:4%;bottom:10%;height:27%;background:linear-gradient(180deg,#674651,#241722 35%,#0b080d);border-radius:5px 5px 0 0;box-shadow:0 -12px 35px #0009}
+.cut-room:after{content:"";position:absolute;z-index:2;left:7%;bottom:24%;width:26%;height:13%;border-radius:8px;background:linear-gradient(180deg,#b18c91,#70515e 60%,#2a1b27);box-shadow:0 8px 20px #0009}
+.cut-door{z-index:4;top:11%;bottom:17%;width:min(53vw,420px);background:linear-gradient(90deg,#0b080d,#36232b 16%,#20151e 50%,#432b33 84%,#0b080d);box-shadow:0 0 0 2px #72515a,0 0 70px #000,inset 0 0 40px #050307}
+.cut-door:before,.cut-door:after{border-color:#120c13;background:linear-gradient(145deg,#ffffff08,transparent 45%,#0005)}
+.cut-knob{right:10%;width:14px;height:14px}
+.cut-shadow{z-index:6;bottom:16%;height:16%;width:58%;background:radial-gradient(ellipse,#010103 0 27%,#030206aa 48%,transparent 72%);filter:blur(7px)}
+.cut-figure{z-index:5;top:20%;height:62%;width:30%;filter:blur(4px)}
+.figure-head{background:#020104}
+.figure-body{background:linear-gradient(90deg,transparent,#020104 20% 80%,transparent)}
+.cut-vignette{position:absolute;z-index:8;inset:0;pointer-events:none;box-shadow:inset 0 0 100px #000d}
+.scene.cinematic-shot .phone-shell{opacity:0;filter:brightness(.1);pointer-events:none}
+.scene.cinematic-shot .cinema-cut{opacity:1;visibility:visible}
+.scene.cinematic-shot .chapter{opacity:0}
+.scene.shot-neha-wide .cut-door{left:72%;width:26%;top:12%;bottom:18%;transform:translateX(-50%)}
+.scene.shot-neha-wide .cut-room:before{left:3%;right:35%;height:32%}
+.scene.shot-neha-wide .cut-room:after{left:8%;width:34%}
+.scene.shot-neha-door .cut-door{left:50%;width:min(64vw,480px);top:8%;bottom:13%}
+.scene.shot-neha-door .cut-lamp{opacity:.3}
+.scene.shot-rahul-wide .cut-door{left:27%;width:27%;top:12%;bottom:18%;transform:translateX(-50%)}
+.scene.shot-rahul-wide .cut-room:before{left:30%;right:3%;height:32%}
+.scene.shot-rahul-wide .cut-room:after{left:53%;width:34%}
+.scene.shot-rahul-door .cut-door{left:50%;width:min(64vw,480px);top:8%;bottom:13%}
+.scene.shot-open .cut-door{transform:translateX(-50%) perspective(650px) rotateY(-48deg)}
+.scene.shot-open .cut-shadow{opacity:1;animation:shadow-crawl 2.1s ease-in-out infinite}
+.scene.shot-open .cut-lamp{animation:flicker .18s steps(1) infinite}
+.scene.shot-open .cut-figure{opacity:.42;transform:translateX(-50%) scale(1.04);filter:blur(8px)}
+.scene.shot-shadow .cut-shadow{opacity:1;animation:shadow-crawl 2s ease-in-out infinite}
+.scene.shot-shadow .cut-door{transform:translateX(-50%) perspective(650px) rotateY(-2deg)}
+.scene.shot-figure .cut-figure{opacity:.78;transform:translateX(-50%) scale(1);filter:blur(5px)}
+.scene.shot-figure .cut-door{transform:translateX(-50%) perspective(650px) rotateY(-3deg)}
+.scene.shot-call .phone-shell{opacity:1;filter:none;pointer-events:auto}
+.scene.shot-call .cinema-cut{opacity:0;visibility:hidden}
+.scene.shot-call .chapter{opacity:1}
+.scene.shot-call .characters{animation:call-focus .8s ease both}
+@keyframes call-focus{from{filter:brightness(.55);transform:scale(1.025)}to{filter:brightness(1);transform:scale(1)}}
+.scene.shot-door-knock .cut-door{animation:door-knock .14s 4}
+.scene.shot-door-knock .cut-lamp{animation:flicker .25s steps(1) infinite}
+.scene.shot-open .cut-room{animation:cinema-drift 7s ease-in-out infinite alternate}
+.scene.shot-open .cut-door{transition:transform 4s cubic-bezier(.2,.7,.2,1)}
+.scene.shot-open .cut-door{transform:translateX(-50%) perspective(650px) rotateY(-52deg)}
+@media(max-width:560px){
+ .cut-room:before{height:23%;bottom:12%}.cut-room:after{height:11%;bottom:26%}
+ .cut-door{width:68vw;top:10%;bottom:17%}
+ .scene.shot-neha-wide .cut-door{width:34%;left:78%}
+ .scene.shot-rahul-wide .cut-door{width:34%;left:22%}
+}
+
 </style></head>
 <body>
 <main class="hub" id="hub">
@@ -400,42 +455,59 @@ linear-gradient(90deg,#09070d 0 10%,#211820 10% 12%,#34242c 12% 88%,#110c13 88% 
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),player=$('player'),scene=$('scene'),line=$('line'),speaker=$('speaker'),progress=$('progress');
-let timers=[],audioCtx=null,playing=false,index=0;
-const scenes=[
-{who:'NARRATOR',text:'रात के 2 बजे... नेहा अपने कमरे में बिस्तर पर बैठी राहुल से वीडियो कॉल कर रही थी।',act:()=>{ }},
-{who:'NEHA',text:'भैया... मेरे कमरे के बाहर कोई खड़ा है।',act:()=>{$('nehaPerson').classList.add('fright');scene.classList.add('door-beat');}},
-{who:'RAHUL',text:'घबराना मत। दरवाज़े से दूर रहो, मैं फोन पर हूँ।',act:()=>{$('rahulPerson').classList.add('concerned');}},
-{who:'SFX',text:'तभी... नेहा के दरवाज़े पर तीन धीमी दस्तक हुईं।',act:()=>{scene.classList.add('knock');$('nehaPerson').classList.add('shaking');knockSound();}},
-{who:'NEHA',text:'भैया... मैंने दरवाज़ा नहीं खोला। लेकिन नीचे कोई परछाईं हिल रही है।',act:()=>{$('nehaPerson').classList.add('fright','lookback');$('nehaPerson').closest('.call').querySelector('.horror-shadow').classList.add('show');}},
-{who:'RAHUL',text:'कैमरा दरवाज़े की तरफ मत करना... बस मेरी बात सुनती रहो।',act:()=>{$('rahulPerson').classList.add('concerned');$('rahulPerson').classList.add('speaking');}},
-{who:'SFX',text:'उसी पल राहुल के कमरे से भी तीन दस्तक सुनाई दीं।',act:()=>{scene.classList.add('horror-beat','knock');$('rahulPerson').classList.add('fright','shaking');$('rahulPerson').closest('.call').querySelector('.horror-shadow').classList.add('show');knockSound();}},
-{who:'NEHA',text:'भैया... आपके पीछे भी कोई है क्या?',act:()=>{$('nehaPerson').classList.add('fright');$('rahulPerson').classList.add('lookback');}},
-{who:'NARRATOR',text:'राहुल ने पीछे देखने की हिम्मत की... और उसके कमरे का दरवाज़ा अपने आप धीरे-धीरे खुलने लगा।',act:()=>{$('rahulDoor').classList.add('opening');$('rahulPerson').classList.add('fright','shaking');scene.classList.add('final-beat','flash');knockSound();}},
-{who:'END',text:'तभी राहुल के अपने कमरे का दरवाज़ा पूरी तरह खुल गया। PART 01 END.',act:()=>{playing=false;speaker.textContent='आखिरी वीडियो कॉल';}}
+let timers=[],audioCtx=null,playing=false,index=0,runId=0;
+const N=$('nehaPerson'),R=$('rahulPerson'),cut=$('cinemaCut');
+const shots=[
+ {kind:'call',who:'NARRATOR',text:'रात के 2 बजकर 14 मिनट। नेहा अपने बिस्तर पर बैठी राहुल को वीडियो कॉल कर रही थी।',ms:3600},
+ {kind:'call',who:'NEHA',text:'भैया... मेरे कमरे के बाहर कोई खड़ा है।',ms:3200,face:'n-fear'},
+ {kind:'neha-wide',who:'NARRATOR',text:'नेहा की नज़र बार-बार अपने कमरे के दरवाज़े पर जा रही थी।',ms:2800},
+ {kind:'neha-door',who:'SFX',text:'कमरे के बाहर से... ठक... ठक... ठक...',ms:3000,sound:'knock'},
+ {kind:'neha-shadow',who:'NARRATOR',text:'दरवाज़े के नीचे एक लंबी परछाईं धीरे-धीरे सरकने लगी।',ms:3600,face:'n-fear',sound:'low'},
+ {kind:'call',who:'NEHA',text:'भैया, कोई दरवाज़े के ठीक बाहर है। उसकी परछाईं दिख रही है।',ms:3600,face:'n-fear'},
+ {kind:'call',who:'RAHUL',text:'दरवाज़ा मत खोलना। फोन अपने पास रखो... मैं लाइन पर हूँ।',ms:3500,face:'r-concern'},
+ {kind:'rahul-wide',who:'NARRATOR',text:'राहुल ने नेहा को संभालने की कोशिश की। तभी उसके कमरे की लाइट झपकने लगी।',ms:3600},
+ {kind:'rahul-door',who:'SFX',text:'राहुल के कमरे के दरवाज़े पर भी तीन दस्तक हुईं।',ms:3000,sound:'knock',face:'r-fear'},
+ {kind:'call',who:'RAHUL',text:'नेहा... मेरे कमरे के बाहर भी कोई है।',ms:3200,face:'r-fear'},
+ {kind:'call',who:'NEHA',text:'भैया... पीछे मत देखना। आपके दरवाज़े के पास कुछ हिल रहा है।',ms:3500,face:'n-fear'},
+ {kind:'rahul-door',who:'NARRATOR',text:'राहुल के दरवाज़े का हैंडल अपने आप धीरे-धीरे घूमने लगा।',ms:3400,sound:'low'},
+ {kind:'open',who:'NARRATOR',text:'और फिर... दरवाज़ा बिना किसी के छुए खुलने लगा।',ms:4300,face:'r-fear',sound:'door'},
+ {kind:'call',who:'RAHUL',text:'नेहा... मेरे कमरे का दरवाज़ा खुल गया।',ms:3200,face:'r-fear'},
+ {kind:'open',who:'NARRATOR',text:'दरवाज़े के पीछे घना अँधेरा था। अंदर कौन था... दिखाई नहीं दिया।',ms:3800,sound:'low'},
+ {kind:'end',who:'END',text:'राहुल का दरवाज़ा पूरी तरह खुल चुका था। PART 01 END.',ms:4000,face:'both-fear'}
 ];
-const durations=[2600,2700,2600,2300,3000,2800,2600,2600,3900,1800];
-function sound(freq=75,len=.5){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!audioCtx)audioCtx=new C();if(audioCtx.state==='suspended')audioCtx.resume();const t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(Math.max(25,freq*.48),t+len);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+len)}catch(e){}}
-function knockSound(){sound(95,.32)}
 function clear(){timers.forEach(clearTimeout);timers=[]}
-function show(i){if(!playing)return;index=i;const s=scenes[i];speaker.textContent=s.who;line.textContent=s.text;
-const n=$('nehaPerson'),r=$('rahulPerson');[n,r].forEach(p=>p.classList.remove('speaking','fright','turn','concerned','listening','lookback','shaking'));
-scene.classList.remove('cut-door','cut-shadow','cut-figure','cut-open');
-if(s.who==='NEHA'){n.classList.add('speaking');r.classList.add('listening')}
-if(s.who==='RAHUL'){r.classList.add('speaking');n.classList.add('listening')}
-if(i===1||i===3||i===4||i===7)n.classList.add('fright');
-if(i===2||i===5)r.classList.add('concerned');
-if(i===3)scene.classList.add('cut-door');
-if(i===4)scene.classList.add('cut-shadow');
-if(i===6)scene.classList.add('cut-figure');
-if(i===8)scene.classList.add('cut-open');
-if(i>=3)scene.classList.add('horror-beat');
-if(i>=4)$('nehaPerson').classList.add('lookback');
-if(i>=6)r.classList.add('fright');
-if(i===8)r.classList.add('shaking');
-progress.style.width=((i+1)/scenes.length*100)+'%';s.act();if(i===3||i===6||i===8)sound(48,.9);if(i<scenes.length-1){timers.push(setTimeout(()=>show(i+1),durations[i]))}else{playing=false;scene.classList.add('final-beat')}}
-function reset(){clear();playing=true;index=0;progress.style.width='0';$('shadow').classList.remove('show');$('nehaDoor').classList.remove('opening');$('rahulDoor').classList.remove('opening');$('nehaPerson').className='toon neha-toon';$('rahulPerson').className='toon rahul-toon';scene.classList.remove('dark','knock','flash','horror-beat','door-beat','final-beat','cut-door','cut-shadow','cut-figure','cut-open');document.querySelectorAll('.horror-shadow').forEach(x=>x.classList.remove('show'));show(0)}
-$('play').addEventListener('click',async()=>{player.classList.add('open');document.body.style.overflow='hidden';try{if(player.requestFullscreen)await player.requestFullscreen({navigationUI:'hide'})}catch(e){}try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('portrait')}catch(e){}sound(65,.4);reset()});
-player.addEventListener('click',()=>{if(!playing){sound(65,.4);reset()}});
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&player.classList.contains('open')){player.classList.remove('open');document.body.style.overflow='';clear();playing=false}});
+function sound(type='low'){
+ try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!audioCtx)audioCtx=new C();if(audioCtx.state==='suspended')audioCtx.resume();const t=audioCtx.currentTime;
+ const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type==='knock'?'triangle':'sine';
+ const f=type==='knock'?92:type==='door'?58:42;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(type==='knock'?48:26,t+(type==='knock'?.24:1.25));
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(type==='knock'?.16:.085,t+.035);g.gain.exponentialRampToValueAtTime(.0001,t+(type==='knock'?.32:1.5));o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+(type==='knock'?.35:1.55));
+ if(type==='knock'){[.34,.72].forEach(d=>{const q=audioCtx.createOscillator(),v=audioCtx.createGain();q.type='triangle';q.frequency.value=67;v.gain.setValueAtTime(.0001,t+d);v.gain.exponentialRampToValueAtTime(.13,t+d+.02);v.gain.exponentialRampToValueAtTime(.0001,t+d+.28);q.connect(v);v.connect(audioCtx.destination);q.start(t+d);q.stop(t+d+.3)})}
+ }catch(e){}
+}
+function resetFaces(){[N,R].forEach(p=>p.className=p===N?'toon neha-toon':'toon rahul-toon')}
+function setFace(which){resetFaces();if(which==='n-fear')N.classList.add('fright','lookback');if(which==='r-fear')R.classList.add('fright','lookback');if(which==='r-concern')R.classList.add('concerned');if(which==='both-fear'){N.classList.add('fright');R.classList.add('fright')}}
+function setShot(kind){
+ scene.classList.remove('cinematic-shot','shot-call','shot-neha-wide','shot-neha-door','shot-shadow','shot-rahul-wide','shot-rahul-door','shot-open','shot-door-knock');
+ cut.classList.remove('active');
+ if(kind==='call'){scene.classList.add('shot-call');return}
+ scene.classList.add('cinematic-shot');
+ const map={'neha-wide':'shot-neha-wide','neha-door':'shot-neha-door','neha-shadow':'shot-shadow','rahul-wide':'shot-rahul-wide','rahul-door':'shot-rahul-door','open':'shot-open','end':'shot-open'};
+ scene.classList.add(map[kind]||'shot-neha-door');cut.classList.add('active');
+ if(kind==='neha-door'||kind==='rahul-door')scene.classList.add('shot-door-knock');
+}
+function show(i,id){
+ if(!playing||id!==runId)return;
+ index=i;const s=shots[i];speaker.textContent=s.who;line.textContent=s.text;setShot(s.kind);setFace(s.face);
+ if(s.kind==='neha-shadow')$('nehaPerson').classList.add('fright');
+ if(s.kind==='open'||s.kind==='end'){$('rahulDoor').classList.add('opening')}
+ if(s.sound)sound(s.sound);
+ progress.style.width=((i+1)/shots.length*100)+'%';
+ if(i<shots.length-1)timers.push(setTimeout(()=>show(i+1,id),s.ms));
+ else{timers.push(setTimeout(()=>{playing=false;line.textContent='PART 01 END';speaker.textContent='SONIC HORROR HUB';},s.ms))}
+}
+function reset(){clear();runId++;playing=true;index=0;progress.style.width='0';$('rahulDoor').classList.remove('opening');$('nehaDoor').classList.remove('opening');scene.classList.remove('dark','knock','flash','horror-beat','door-beat','final-beat');resetFaces();show(0,runId)}
+$('play').addEventListener('click',async()=>{player.classList.add('open');document.body.style.overflow='hidden';try{if(player.requestFullscreen)await player.requestFullscreen({navigationUI:'hide'})}catch(e){}try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('portrait')}catch(e){}sound('low');reset()});
+player.addEventListener('click',()=>{if(!playing){sound('low');reset()}});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&player.classList.contains('open')){player.classList.remove('open');document.body.style.overflow='';clear();playing=false;runId++}});
 })();
 </script></body></html>
