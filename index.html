@@ -653,8 +653,8 @@ linear-gradient(90deg,#09070d 0 10%,#211820 10% 12%,#34242c 12% 88%,#110c13 88% 
 <section class="story-card">
 <div class="art" aria-label="Two people on a frightening video call"><div class="phone left"><div class="face"></div><div class="label">RAHUL</div></div><div class="phone right"><div class="face"></div><div class="label">NEHA</div></div><div class="signal"></div><div class="shadowline"></div></div>
 <div class="story-meta"><span class="pill">STORY 01</span><span class="pill">4 PARTS</span><span class="pill">HINDI HORROR</span></div>
-<h2>Neha & Her Brother: The Last Video Call</h2>
-<p>रात के 2 बजे एक वीडियो कॉल शुरू होती है। नेहा और राहुल अपने-अपने कमरों से वीडियो कॉल पर जुड़े हैं। बाहर कोई है... और अब दोनों ने उसकी आहट सुन ली है।</p>
+<h2>Neha: The Last Video Call</h2>
+<p>रात के 2 बजे नेहा के घर में कुछ अजीब होता है। उसका भाई राहुल वीडियो कॉल पर है, लेकिन डरावनी घटनाएँ सिर्फ़ नेहा के घर में घटती हैं।</p>
 <div class="parts" aria-label="Story parts"><button class="part active" data-part="1">PART 01</button><button class="part" disabled>PART 02</button><button class="part" disabled>PART 03</button><button class="part" disabled>PART 04</button></div>
 <button class="play" id="play">▶ &nbsp; PLAY PART 01</button><div class="hint">TAP PLAY · FULL SCREEN CINEMATIC EXPERIENCE</div>
 </section><div class="footer">SONIC HORROR HUB · STORIES FROM THE DARK</div>
@@ -677,24 +677,22 @@ const $=id=>document.getElementById(id),player=$('player'),scene=$('scene'),line
 let timers=[],audioCtx=null,playing=false,runId=0;
 const N=$('nehaPerson'),R=$('rahulPerson'),cut=$('cinemaCut'),room=cut.querySelector('.cut-room');
 const shots=[
-{kind:'call-neha',who:'NARRATOR',text:'रात के 2 बजकर 14 मिनट। नेहा अपने कमरे में बिस्तर पर बैठी राहुल को वीडियो कॉल कर रही थी।',ms:3800},
-{kind:'call-neha',who:'NEHA',text:'भैया... मेरे कमरे के बाहर कोई खड़ा है।',ms:3400,face:'n-fear'},
-{kind:'neha-wide',who:'NARRATOR',text:'नेहा ने फोन को कसकर पकड़ा और अपने कमरे के दरवाज़े की तरफ देखा।',ms:3200},
-{kind:'neha-knock',who:'SFX',text:'तभी दरवाज़े पर तीन तेज़ दस्तक हुईं। ठक... ठक... ठक...',ms:3500,sound:'knock',face:'n-fear'},
-{kind:'neha-door',who:'NARRATOR',text:'कैमरा धीरे-धीरे नेहा के बंद दरवाज़े के करीब गया।',ms:2800},
-{kind:'neha-shadow',who:'NARRATOR',text:'दरवाज़े के नीचे किसी के पैरों जैसी परछाईं दिखाई दी... फिर वह हिली।',ms:3300,sound:'low'},
-{kind:'neha-presence',who:'NARRATOR',text:'अगले ही पल दरवाज़े के उस पार एक लंबी परछाईं उभरी। दोनों के चेहरे डर से जम गए।',ms:3900,sound:'low',face:'both-fear'},
-{kind:'call-neha',who:'NEHA',text:'भैया... कोई बाहर खड़ा है। मैं दरवाज़ा नहीं खोलूँगी।',ms:3500,face:'n-fear'},
-{kind:'call-rahul',who:'RAHUL',text:'नेहा, दरवाज़े से दूर रहो। फोन मत काटना, मैं यहीं हूँ।',ms:3600,face:'r-concern'},
-{kind:'rahul-wide',who:'NARRATOR',text:'राहुल अपने अलग कमरे में बिस्तर पर बैठा था। उसके कमरे का दरवाज़ा उसके पीछे था।',ms:3800},
-{kind:'rahul-knock',who:'SFX',text:'उसी पल राहुल के कमरे के दरवाज़े पर भी तीन दस्तक हुईं।',ms:3500,sound:'knock',face:'r-fear'},
-{kind:'call-rahul',who:'RAHUL',text:'नेहा... मेरे कमरे के बाहर भी कोई है।',ms:3300,face:'r-fear'},
-{kind:'call-neha',who:'NEHA',text:'भैया, आपके पीछे वाला दरवाज़ा... उसका हैंडल हिल रहा है!',ms:3500,face:'n-fear'},
-{kind:'rahul-handle',who:'NARRATOR',text:'राहुल के दरवाज़े का हैंडल अपने आप धीरे-धीरे घूमने लगा।',ms:3600,sound:'low',face:'r-fear'},
-{kind:'rahul-open',who:'NARRATOR',text:'किसी ने छुआ तक नहीं... फिर भी दरवाज़ा धीरे-धीरे खुलने लगा।',ms:4700,sound:'door',face:'r-fear'},
-{kind:'call-rahul',who:'RAHUL',text:'नेहा... मेरा दरवाज़ा अपने आप खुल रहा है।',ms:3500,face:'r-fear'},
-{kind:'rahul-open',who:'NARRATOR',text:'दरवाज़े के पीछे सिर्फ़ गहरा अँधेरा था। उस अँधेरे में कुछ हिला...',ms:4100,sound:'low'},
-{kind:'end',who:'END',text:'राहुल का दरवाज़ा पूरी तरह खुल गया। लेकिन बाहर क्या था? PART 01 END.',ms:4500,face:'both-fear'}
+{kind:'call-neha',who:'NARRATOR',text:'रात के 2 बजकर 14 मिनट। नेहा अपने घर के कमरे में बैठी अपने भाई राहुल से वीडियो कॉल पर बात कर रही थी।',ms:4000},
+{kind:'call-neha',who:'NEHA',text:'भैया... घर में सब सो रहे हैं, लेकिन मुझे बाहर किसी के चलने की आवाज़ आ रही है।',ms:3800,face:'n-fear'},
+{kind:'neha-wide',who:'NARRATOR',text:'नेहा ने फोन उठाया और अपने कमरे के दरवाज़े की तरफ देखा। राहुल वीडियो कॉल पर उसे ध्यान से देख रहा था।',ms:3900},
+{kind:'neha-knock',who:'SFX',text:'तभी नेहा के कमरे के दरवाज़े पर तीन तेज़ दस्तक हुईं। ठक... ठक... ठक...',ms:3800,sound:'knock',face:'n-fear'},
+{kind:'call-rahul',who:'RAHUL',text:'नेहा, घबराना मत। दरवाज़े के पास मत जाना। मैं कॉल पर हूँ।',ms:3800,face:'r-concern'},
+{kind:'neha-door',who:'NARRATOR',text:'नेहा के कमरे का दरवाज़ा अंदर से बंद था। कैमरा धीरे-धीरे दरवाज़े की तरफ बढ़ा।',ms:3500},
+{kind:'neha-shadow',who:'NARRATOR',text:'दरवाज़े के नीचे से किसी के पैरों जैसी परछाईं दिखाई दी... लेकिन घर के उस हिस्से में कोई होना नहीं चाहिए था।',ms:4200,sound:'low'},
+{kind:'neha-presence',who:'NARRATOR',text:'परछाईं दरवाज़े के सामने रुक गई। नेहा की नज़र स्क्रीन पर गई—राहुल भी उसे देखकर सन्न रह गया।',ms:4200,sound:'low',face:'both-fear'},
+{kind:'call-neha',who:'NEHA',text:'भैया... ये हमारे घर में कौन है? मम्मी-पापा तो अपने कमरे में हैं...',ms:3900,face:'n-fear'},
+{kind:'call-rahul',who:'RAHUL',text:'नेहा, मेरी बात सुनो। दरवाज़ा बिल्कुल मत खोलना।',ms:3500,face:'r-concern'},
+{kind:'neha-handle',who:'NARRATOR',text:'तभी दरवाज़े का हैंडल अपने आप धीरे-धीरे घूमने लगा। नेहा पीछे हट गई।',ms:4200,sound:'low',face:'n-fear'},
+{kind:'call-rahul',who:'RAHUL',text:'नेहा! मुझसे बात करती रहो। स्क्रीन से नज़र मत हटाना!',ms:3500,face:'r-fear'},
+{kind:'neha-open',who:'NARRATOR',text:'बिना किसी के छुए, नेहा के कमरे का दरवाज़ा धीरे-धीरे खुलने लगा...',ms:5000,sound:'door',face:'both-fear'},
+{kind:'neha-open',who:'NARRATOR',text:'दरवाज़े के बाहर कोई कमरा नहीं दिखा... सिर्फ़ ऐसा अँधेरा, जैसे घर के अंदर एक और ही जगह खुल गई हो।',ms:4700,sound:'low',face:'both-fear'},
+{kind:'call-neha',who:'NEHA',text:'भैया... मेरे पीछे कौन खड़ा है?',ms:3600,face:'n-fear'},
+{kind:'end',who:'END',text:'राहुल ने स्क्रीन पर नेहा के पीछे एक चेहरा देखा... लेकिन नेहा अभी भी दरवाज़े की तरफ देख रही थी। PART 01 END.',ms:5200,face:'both-fear'}
 ];
 function clear(){timers.forEach(clearTimeout);timers=[]}
 function sound(type='low'){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!audioCtx)audioCtx=new C();if(audioCtx.state==='suspended')audioCtx.resume();const t=audioCtx.currentTime;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type==='knock'?'triangle':'sine';const f=type==='knock'?92:type==='door'?58:42;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(type==='knock'?48:26,t+(type==='knock'?.24:1.25));g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(type==='knock'?.16:.085,t+.035);g.gain.exponentialRampToValueAtTime(.0001,t+(type==='knock'?.32:1.5));o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+(type==='knock'?.35:1.55));if(type==='knock'){[.34,.72].forEach(d=>{const q=audioCtx.createOscillator(),v=audioCtx.createGain();q.type='triangle';q.frequency.value=67;v.gain.setValueAtTime(.0001,t+d);v.gain.exponentialRampToValueAtTime(.13,t+d+.02);v.gain.exponentialRampToValueAtTime(.0001,t+d+.28);q.connect(v);v.connect(audioCtx.destination);q.start(t+d);q.stop(t+d+.3)})}}catch(e){}}
@@ -705,16 +703,16 @@ function setShot(kind){
  room.classList.remove('neha-location','rahul-location','door-close','door-open');
  cut.classList.remove('active');
  if(kind==='call-neha'||kind==='call-rahul'){scene.classList.add(kind==='call-neha'?'call-face-neha':'call-face-rahul','shot-call');return}
- scene.classList.add('cinematic-shot');cut.classList.add('active');
- if(kind==='neha-wide'){room.classList.add('neha-location');scene.classList.add('shot-neha-wide')}
- if(kind==='neha-knock'){room.classList.add('neha-location','door-close');scene.classList.add('shot-neha-door','shot-neha-knock')}
- if(kind==='neha-door'){room.classList.add('neha-location','door-close');scene.classList.add('shot-neha-door')}
- if(kind==='neha-shadow'){room.classList.add('neha-location','door-close');scene.classList.add('shot-shadow','shot-neha-shadow')}
- if(kind==='neha-presence'){room.classList.add('neha-location','door-close');scene.classList.add('cinematic-shot','shot-neha-door','shot-neha-presence');cut.classList.add('active')}
- if(kind==='rahul-wide'){room.classList.add('rahul-location');scene.classList.add('shot-rahul-wide')}
- if(kind==='rahul-knock'){room.classList.add('rahul-location','door-close');scene.classList.add('shot-rahul-door','shot-rahul-knock')}
- if(kind==='rahul-handle'){room.classList.add('rahul-location','door-close');scene.classList.add('shot-rahul-door','shot-rahul-handle')}
- if(kind==='rahul-open'||kind==='end'){room.classList.add('rahul-location','door-open');scene.classList.add('cinematic-shot','shot-open','shot-rahul-open');cut.classList.add('active')}
+ scene.classList.add('cinematic-shot');
+ room.classList.add('neha-location');
+ cut.classList.add('active');
+ if(kind==='neha-wide'){scene.classList.add('shot-neha-wide')}
+ if(kind==='neha-knock'){room.classList.add('door-close');scene.classList.add('shot-neha-door','shot-neha-knock')}
+ if(kind==='neha-door'){room.classList.add('door-close');scene.classList.add('shot-neha-door')}
+ if(kind==='neha-shadow'){room.classList.add('door-close');scene.classList.add('shot-shadow','shot-neha-shadow')}
+ if(kind==='neha-presence'){room.classList.add('door-close');scene.classList.add('shot-neha-door','shot-neha-presence')}
+ if(kind==='neha-handle'){room.classList.add('door-close');scene.classList.add('shot-neha-door','shot-rahul-handle')}
+ if(kind==='neha-open'||kind==='end'){room.classList.add('door-open');scene.classList.add('shot-open','shot-rahul-open')}
 }
 function setTalk(who){N.classList.toggle('speaking',who==='NEHA');R.classList.toggle('speaking',who==='RAHUL')}
 function show(i,id){if(!playing||id!==runId)return;const s=shots[i];speaker.textContent=s.who;line.textContent=s.text;setShot(s.kind);setFace(s.face);setTalk(s.who);if(s.sound)sound(s.sound);progress.style.width=((i+1)/shots.length*100)+'%';if(i<shots.length-1)timers.push(setTimeout(()=>show(i+1,id),s.ms));else timers.push(setTimeout(()=>{playing=false;line.textContent='PART 01 END';speaker.textContent='SONIC HORROR HUB'},s.ms))}
