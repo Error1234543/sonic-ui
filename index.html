@@ -115,6 +115,68 @@
 .room-label{font-size:7px}
 }
 
+
+/* V2: SITTING ON BED, EXPRESSIVE FACES, CAMERA-LIKE MOTION */
+.neha-room:before,.rahul-room:before{background-size:100% 100%;filter:brightness(.78) saturate(.8)}
+.neha-room:before{background-image:
+ linear-gradient(90deg,transparent 0 8%,#17121d 8% 10%,transparent 10% 27%,#15111a 27% 29%,transparent 29%),
+ linear-gradient(180deg,transparent 0 40%,#1a121a 40% 42%,transparent 42%),
+ radial-gradient(ellipse at 84% 29%,#f8c77a99 0 2%,#e3a65c22 5%,transparent 15%),
+ linear-gradient(180deg,#514459 0 56%,#291d2b 56% 60%,#6b4852 60% 100%)}
+.rahul-room:before{background-image:
+ linear-gradient(90deg,#17121c 0 13%,transparent 13% 83%,#17121c 83%),
+ linear-gradient(180deg,transparent 0 38%,#18121b 38% 40%,transparent 40%),
+ radial-gradient(ellipse at 16% 26%,#eab66d88 0 2%,#d29a5522 6%,transparent 15%),
+ linear-gradient(180deg,#414050 0 55%,#211923 55% 60%,#53404a 60% 100%)}
+.toon{height:74%;width:clamp(170px,34vw,330px);bottom:11%;animation:idle-breathe 4s ease-in-out infinite}
+.toon-head{left:23%;top:2%;width:54%;height:48%;border-radius:47% 47% 44% 44%}
+.toon-neck{top:42%;height:13%}
+.toon-body{bottom:0;height:39%;left:1%;width:98%;border-radius:48% 48% 9% 9% / 28% 28% 5% 5%;transform:perspective(240px) rotateX(-3deg)}
+.toon-arm{position:absolute;z-index:3;top:57%;width:24%;height:35%;border-radius:48% 48% 38% 38%;background:linear-gradient(90deg,#9b6758,#edb08d 45%,#9a6257);box-shadow:inset 0 0 8px #6d403955}
+.toon-arm.left{left:4%;transform:rotate(23deg)}
+.toon-arm.right{right:4%;transform:rotate(-23deg)}
+.neha-toon .toon-body{height:40%;background:linear-gradient(90deg,#075477,#087eaa 25%,#16a0c3 50%,#08799f 75%,#064461)}
+.neha-toon .toon-arm{background:linear-gradient(90deg,#075477,#16a0c3 48%,#075477)}
+.neha-toon .toon-body:after{height:110%;top:-2%}
+.neha-toon .toon-head{height:49%}
+.bed-front{position:absolute;z-index:5;left:-4%;right:-4%;bottom:-3%;height:21%;border-radius:48% 48% 0 0 / 22% 22% 0 0;background:linear-gradient(180deg,#6d4651 0%,#35202d 23%,#17111b 100%);box-shadow:0 -10px 20px #0008,inset 0 5px 9px #d69ba522}
+.bed-front:before{content:"";position:absolute;left:8%;right:8%;top:-25%;height:38%;border-radius:50% 50% 10% 10%;background:linear-gradient(180deg,#b28b8c,#614752 70%,#2b202b);filter:brightness(.72)}
+.bed-front:after{content:"";position:absolute;left:0;right:0;top:16%;height:5px;background:#a9798244;box-shadow:0 5px 12px #0008}
+.horror-shadow{position:absolute;z-index:2;top:20%;right:8%;width:22%;height:43%;opacity:0;filter:blur(2px);background:radial-gradient(ellipse at 50% 15%,#050408 0 15%,transparent 17%),linear-gradient(90deg,transparent 8%,#050408 30% 70%,transparent 92%);clip-path:polygon(50% 0,72% 12%,78% 38%,100% 100%,0 100%,23% 40%,28% 12%);transition:opacity .8s}
+.horror-shadow.show{opacity:.82}
+.toon-eye{top:43%;height:18%;transition:height .25s,top .25s}
+.toon-eye i{transition:transform .3s}
+.toon-mouth{height:5%;transition:all .2s}
+.toon-brow{transition:all .25s}
+.toon.speaking .toon-mouth{height:10%;width:17%;left:41.5%;border-radius:45%;animation:talk-mouth .23s infinite alternate}
+.toon.fright .toon-mouth{height:12%;width:15%;left:42.5%;top:80%;border-radius:50%}
+.toon.fright .toon-eye{height:22%;top:40%}
+.toon.fright .toon-brow{top:31%;height:7%}
+.toon.fright .toon-eye i{transform:scale(1.15) translateY(-2px)}
+.toon.concerned .toon-brow.left{transform:rotate(12deg);top:31%}
+.toon.concerned .toon-brow.right{transform:rotate(-12deg);top:31%}
+.toon.concerned .toon-mouth{width:15%;left:42.5%;height:4%;border-radius:50%}
+.toon.listening .toon-head{transform:rotate(-5deg)}
+.toon.turn{transform:translateX(-50%) rotate(7deg) scale(1.02)}
+.toon.fright{animation:scared-tremble .18s 4, idle-breathe 4s ease-in-out infinite}
+.neha-toon{height:74%;bottom:11%;width:clamp(170px,35vw,340px)}
+.neha-toon .toon-hair{height:46%}
+.neha-toon .toon-hair:before,.neha-toon .toon-hair:after{height:125%}
+@keyframes talk-mouth{from{transform:scaleY(.45)}to{transform:scaleY(1.15)}}
+@keyframes idle-breathe{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes scared-tremble{0%,100%{margin-left:0}25%{margin-left:-3px}75%{margin-left:3px}}
+.scene.horror-beat .roomlight{opacity:.12}
+.scene.horror-beat .neha-room:before,.scene.horror-beat .rahul-room:before{filter:brightness(.48) saturate(.65)}
+.scene.horror-beat .phone-shell{animation:phone-shiver .16s 3}
+@keyframes phone-shiver{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+@media(max-width:560px){
+.toon,.neha-toon{width:clamp(150px,47vw,245px);height:69%;bottom:14%}
+.toon-head{height:48%}.toon-body{height:38%}
+.toon-arm{height:30%;top:59%}
+.bed-front{height:19%}
+.horror-shadow{top:23%;right:4%;height:37%;width:23%}
+}
+
 </style></head>
 <body>
 <main class="hub" id="hub">
@@ -132,7 +194,7 @@
 <section class="player" id="player" aria-label="Part 1 cinematic horror scene">
 <div class="scene" id="scene"><div class="wall"></div><div class="roomlight"></div><div class="floor"></div>
 <div class="door neha" id="nehaDoor"><span class="knob"></span></div><div class="under-shadow" id="shadow"></div><div class="door rahul" id="rahulDoor"><span class="knob"></span></div>
-<div class="phone-shell"><div class="phone-speaker"></div><div class="call-header"><span class="live-dot"></span> VIDEO CALL <b>02:14</b><span class="call-lock">🔒</span></div><div class="characters"><div class="call neha-room"><div class="room-label">NEHA'S ROOM · 02:14 AM</div><div class="toon neha-toon" id="nehaPerson" role="img" aria-label="3D animated cartoon Neha"><div class="toon-hair"></div><div class="toon-ear left"></div><div class="toon-ear right"></div><div class="toon-neck"></div><div class="toon-body"><span class="shirt-collar"></span></div><div class="toon-head"><div class="toon-brow left"></div><div class="toon-brow right"></div><div class="toon-eye left"><i></i></div><div class="toon-eye right"><i></i></div><div class="toon-nose"></div><div class="toon-mouth"></div><div class="toon-blush left"></div><div class="toon-blush right"></div></div><div class="toon-hair-front"></div></div><div class="callname">NEHA <small>Connected</small></div></div><div class="call rahul-room"><div class="room-label">RAHUL'S ROOM · 02:14 AM</div><div class="toon rahul-toon" id="rahulPerson" role="img" aria-label="3D animated cartoon Rahul"><div class="toon-hair"></div><div class="toon-ear left"></div><div class="toon-ear right"></div><div class="toon-neck"></div><div class="toon-body"><span class="shirt-collar"></span></div><div class="toon-head"><div class="toon-brow left"></div><div class="toon-brow right"></div><div class="toon-eye left"><i></i></div><div class="toon-eye right"><i></i></div><div class="toon-nose"></div><div class="toon-mouth"></div><div class="toon-blush left"></div><div class="toon-blush right"></div></div><div class="toon-hair-front"></div></div><div class="callname">RAHUL <small>Connected</small></div></div></div><div class="call-controls"><span>＋</span><span>⌕</span><span class="end-call">●</span><span>◖</span><span>•••</span></div><div class="phone-home"></div></div>
+<div class="phone-shell"><div class="phone-speaker"></div><div class="call-header"><span class="live-dot"></span> VIDEO CALL <b>02:14</b><span class="call-lock">🔒</span></div><div class="characters"><div class="call neha-room"><div class="room-label">NEHA'S ROOM · 02:14 AM</div><div class="toon neha-toon" id="nehaPerson" role="img" aria-label="3D animated cartoon Neha"><div class="toon-hair"></div><div class="toon-ear left"></div><div class="toon-ear right"></div><div class="toon-neck"></div><div class="toon-body"><span class="shirt-collar"></span></div><div class="toon-head"><div class="toon-brow left"></div><div class="toon-brow right"></div><div class="toon-eye left"><i></i></div><div class="toon-eye right"><i></i></div><div class="toon-nose"></div><div class="toon-mouth"></div><div class="toon-blush left"></div><div class="toon-blush right"></div></div><div class="toon-hair-front"></div><div class="toon-arm left"></div><div class="toon-arm right"></div></div><div class="bed-front"></div><div class="horror-shadow"></div><div class="callname">NEHA <small>Connected</small></div></div><div class="call rahul-room"><div class="room-label">RAHUL'S ROOM · 02:14 AM</div><div class="toon rahul-toon" id="rahulPerson" role="img" aria-label="3D animated cartoon Rahul"><div class="toon-hair"></div><div class="toon-ear left"></div><div class="toon-ear right"></div><div class="toon-neck"></div><div class="toon-body"><span class="shirt-collar"></span></div><div class="toon-head"><div class="toon-brow left"></div><div class="toon-brow right"></div><div class="toon-eye left"><i></i></div><div class="toon-eye right"><i></i></div><div class="toon-nose"></div><div class="toon-mouth"></div><div class="toon-blush left"></div><div class="toon-blush right"></div></div><div class="toon-hair-front"></div><div class="toon-arm left"></div><div class="toon-arm right"></div></div><div class="bed-front"></div><div class="horror-shadow"></div><div class="callname">RAHUL <small>Connected</small></div></div></div><div class="call-controls"><span>＋</span><span>⌕</span><span class="end-call">●</span><span>◖</span><span>•••</span></div><div class="phone-home"></div></div>
 <div class="chapter">STORY 01 &nbsp; / &nbsp; PART 01 — THE SHADOW</div><div class="captionbox"><div class="speaker" id="speaker">NARRATOR</div><div class="line" id="line">रात के करीब 2 बजे...</div></div><div class="grain"></div><div class="progress" id="progress"></div></div></section>
 <script>
 (()=>{'use strict';
@@ -153,8 +215,15 @@ const durations=[2600,2500,2300,2600,2200,2300,2600,3300,3000];
 function sound(freq=75,len=.5){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!audioCtx)audioCtx=new C();if(audioCtx.state==='suspended')audioCtx.resume();const t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(Math.max(25,freq*.48),t+len);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+len)}catch(e){}}
 function knockSound(){sound(95,.32)}
 function clear(){timers.forEach(clearTimeout);timers=[]}
-function show(i){if(!playing)return;index=i;const s=scenes[i];speaker.textContent=s.who;line.textContent=s.text;s.act();progress.style.width=((i+1)/scenes.length*100)+'%';if(i===3||i===8)sound(58,.7);if(i<scenes.length-1){timers.push(setTimeout(()=>show(i+1),durations[i]))}else{playing=false;timers.push(setTimeout(()=>{speaker.textContent='';line.textContent='';},1200))}}
-function reset(){clear();playing=true;index=0;progress.style.width='0';$('shadow').classList.remove('show');$('nehaDoor').classList.remove('opening');$('rahulDoor').classList.remove('opening');$('nehaPerson').classList.remove('fright');$('rahulPerson').classList.remove('turn');scene.classList.remove('dark','knock','flash');show(0)}
+function show(i){if(!playing)return;index=i;const s=scenes[i];speaker.textContent=s.who;line.textContent=s.text;
+const n=$('nehaPerson'),r=$('rahulPerson');[n,r].forEach(p=>p.classList.remove('speaking','fright','turn','concerned','listening'));
+if(s.who==='NEHA'){n.classList.add('speaking');r.classList.add('listening')}
+if(s.who==='RAHUL'){r.classList.add('speaking');n.classList.add('listening')}
+if(i===1||i===5||i===6){n.classList.add('fright');$('nehaPerson').closest('.call').querySelector('.horror-shadow').classList.toggle('show',i>=5)}
+if(i===2||i===4){r.classList.add('concerned')}
+if(i>=3){scene.classList.add('horror-beat');if(i===3||i===7){$('rahulPerson').closest('.call').querySelector('.horror-shadow').classList.add('show')}}
+progress.style.width=((i+1)/scenes.length*100)+'%';s.act();if(i===3||i===8)sound(58,.7);if(i<scenes.length-1){timers.push(setTimeout(()=>show(i+1),durations[i]))}else{playing=false;timers.push(setTimeout(()=>{speaker.textContent='';line.textContent='';},1200))}}
+function reset(){clear();playing=true;index=0;progress.style.width='0';$('shadow').classList.remove('show');$('nehaDoor').classList.remove('opening');$('rahulDoor').classList.remove('opening');$('nehaPerson').classList.remove('fright');$('rahulPerson').classList.remove('turn');scene.classList.remove('dark','knock','flash','horror-beat');document.querySelectorAll('.horror-shadow').forEach(x=>x.classList.remove('show'));show(0)}
 $('play').addEventListener('click',async()=>{player.classList.add('open');document.body.style.overflow='hidden';try{if(player.requestFullscreen)await player.requestFullscreen()}catch(e){}sound(65,.4);reset()});
 player.addEventListener('click',()=>{if(!playing){sound(65,.4);reset()}});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&player.classList.contains('open')){player.classList.remove('open');document.body.style.overflow='';clear();playing=false}});
