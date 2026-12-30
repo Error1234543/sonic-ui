@@ -177,6 +177,103 @@
 .horror-shadow{top:23%;right:4%;height:37%;width:23%}
 }
 
+
+/* FINAL CINEMATIC MOBILE-FIRST PASS */
+html,body{width:100%;height:100%;min-height:100%;overscroll-behavior:none}
+body{margin:0}
+.player.open{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;padding:0;display:block;background:#030207}
+.scene{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;box-shadow:none;background:#08060c;overflow:hidden}
+.scene:after{border-radius:0;box-shadow:inset 0 0 90px #000c}
+.phone-shell{inset:0;border-radius:0;background:#05050a}
+.phone-speaker{display:none}
+.call-header{height:clamp(38px,5.5vh,54px);font-size:clamp(9px,1.7vw,12px);letter-spacing:.18em}
+.call-controls{height:clamp(54px,8vh,76px);padding-bottom:env(safe-area-inset-bottom);background:linear-gradient(#0b0910,#030307)}
+.phone-home{display:none}
+.characters{grid-template-columns:1fr;grid-template-rows:1.1fr .9fr;gap:2px;padding:0;min-height:0}
+.call{height:auto;min-height:0;border:0;border-radius:0;overflow:hidden}
+.neha-room,.rahul-room{background:#17111c}
+.neha-room:before,.rahul-room:before{inset:0;z-index:0;transform:none;filter:none;background-size:cover}
+.neha-room:after,.rahul-room:after{z-index:1;background:linear-gradient(180deg,#05030b33 0%,transparent 38%,#06040bcc 100%)}
+.neha-room:before{background-image:
+linear-gradient(90deg,transparent 0 72%,#17101b 72% 74%,#3a2931 74% 87%,#130f18 87%),
+linear-gradient(180deg,transparent 0 47%,#1a1018 47% 50%,#67434d 50% 100%),
+radial-gradient(ellipse at 81% 22%,#ffd08b 0 1.5%,#f1b56a55 4%,transparent 17%),
+linear-gradient(180deg,#51465a,#2a1e2d 60%,#6b4852)}
+.rahul-room:before{background-image:
+linear-gradient(90deg,#211925 0 9%,transparent 9% 18%,#15111b 18% 20%,transparent 20% 82%,#18121d 82% 84%,#342632 84% 94%,#17121b 94%),
+linear-gradient(180deg,transparent 0 46%,#17111a 46% 50%,#51404a 50% 100%),
+radial-gradient(ellipse at 15% 22%,#f4c27b 0 1.5%,#e6aa5c55 4%,transparent 16%),
+linear-gradient(180deg,#414052,#211923 58%,#59414a)}
+.room-label{top:10px;left:12px;font-size:clamp(8px,1.7vw,11px);letter-spacing:.15em;text-shadow:0 2px 8px #000;z-index:8}
+.toon,.neha-toon{width:clamp(190px,47vw,390px);height:88%;bottom:2%;left:50%;z-index:4;animation:idle-breathe 3.5s ease-in-out infinite}
+.toon-head{left:17%;top:1%;width:66%;height:54%;border-radius:47% 47% 44% 44%;z-index:5}
+.toon-neck{left:41%;top:48%;width:18%;height:13%}
+.toon-hair{left:13%;top:0;width:74%;height:29%;z-index:7}
+.toon-hair-front{left:22%;top:6%;width:56%;height:10%;z-index:8}
+.toon-eye{top:42%;height:19%;width:27%;z-index:9}
+.toon-eye.left{left:11%}.toon-eye.right{right:11%}
+.toon-eye i{left:25%;width:50%;height:90%}
+.toon-brow{top:33%;height:6%;width:30%;z-index:10}
+.toon-brow.left{left:8%}.toon-brow.right{right:8%}
+.toon-nose{top:57%;height:18%;width:12%;left:44%;z-index:10}
+.toon-mouth{top:82%;left:38%;width:24%;height:4%;z-index:10}
+.toon-body{left:0;width:100%;height:39%;bottom:0;border-radius:48% 48% 8% 8% / 24% 24% 4% 4%;z-index:2}
+.toon-arm{top:61%;height:29%;width:22%;z-index:3}
+.toon-arm.left{left:0}.toon-arm.right{right:0}
+.neha-toon{width:clamp(200px,49vw,410px)}
+.neha-toon .toon-head{left:17%;width:66%;height:54%}
+.neha-toon .toon-hair{left:8%;width:84%;height:43%;top:-1%}
+.neha-toon .toon-hair-front{top:6%;left:20%;width:60%;height:10%}
+.neha-toon .toon-eye{top:42%;height:20%;width:28%}
+.neha-toon .toon-body{height:39%}
+.neha-toon .toon-arm{height:30%}
+.bed-front{height:27%;bottom:-4%;z-index:5;border-radius:28% 28% 0 0;background:linear-gradient(180deg,#8b626b 0%,#523342 20%,#241722 100%);box-shadow:0 -13px 26px #000a,inset 0 6px 12px #e4aeb322}
+.bed-front:before{left:7%;right:7%;top:-20%;height:44%;border-radius:12px 12px 5px 5px;background:linear-gradient(180deg,#e0c2b9,#94717a 72%,#5b3c4a);filter:brightness(.78);box-shadow:0 4px 10px #0008}
+.bed-front:after{top:22%;height:7px;background:#c89ba255}
+.horror-shadow{z-index:3;top:16%;right:8%;width:24%;height:56%;opacity:0;filter:blur(1.2px);background:radial-gradient(ellipse at 50% 9%,#020105 0 13%,transparent 15%),linear-gradient(90deg,transparent 8%,#020105 27% 73%,transparent 92%);clip-path:polygon(50% 0,69% 12%,75% 34%,100% 100%,0 100%,25% 34%,31% 12%);transition:opacity .65s}
+.horror-shadow.show{opacity:.94;animation:shadow-breathe 2.4s ease-in-out infinite}
+.toon.speaking .toon-mouth{height:9%;width:18%;left:41%;animation:talk-mouth .2s infinite alternate}
+.toon.fright .toon-eye{top:40%;height:24%;transform:scale(1.08)}
+.toon.fright .toon-eye i{transform:scale(1.2)}
+.toon.fright .toon-brow{top:29%;height:8%;transform:rotate(-10deg)}
+.toon.fright .toon-brow.right{transform:rotate(10deg)}
+.toon.fright .toon-mouth{top:81%;height:11%;width:16%;left:42%;border-radius:50%}
+.toon.concerned .toon-brow.left{top:29%;transform:rotate(13deg)}
+.toon.concerned .toon-brow.right{top:29%;transform:rotate(-13deg)}
+.toon.listening .toon-head{animation:listen-tilt 1.5s ease-in-out infinite alternate}
+.toon.lookback .toon-head{transform:rotate(12deg) translateX(3px)}
+.toon.shaking{animation:hard-shake .13s 7, idle-breathe 3.5s ease-in-out infinite}
+.toon.speaking .toon-head{animation:talk-bob .5s infinite alternate}
+.scene.horror-beat .roomlight{opacity:.08}
+.scene.horror-beat .call:before{filter:brightness(.34) saturate(.55)}
+.scene.horror-beat .phone-shell{animation:phone-shiver .13s 4}
+.captionbox{z-index:15;bottom:calc(clamp(54px,8vh,76px) + env(safe-area-inset-bottom) + 1.5vh);left:5%;right:5%;min-height:clamp(84px,14vh,132px);padding:14px 12px;background:linear-gradient(transparent,#050309dd 45%,#050309ee);text-shadow:0 3px 14px #000}
+.chapter{top:calc(clamp(38px,5.5vh,54px) + 12px);font-size:9px;letter-spacing:.22em}
+.callname{bottom:10px;left:12px;right:auto;font-size:10px;z-index:9;text-shadow:0 2px 8px #000}
+.callname small{color:#d3c0c8}
+.scene.door-beat .neha-room:before,.scene.door-beat .rahul-room:before{filter:brightness(.42)}
+.scene.door-beat .horror-shadow.show{opacity:1}
+.scene.final-beat .call-controls{opacity:.25}
+@keyframes shadow-breathe{0%,100%{transform:scaleX(.94);opacity:.72}50%{transform:scaleX(1.06);opacity:1}}
+@keyframes listen-tilt{from{rotate:-2deg}to{rotate:3deg}}
+@keyframes hard-shake{0%,100%{translate:0 0}25%{translate:-4px 0}75%{translate:4px 0}}
+@keyframes talk-bob{from{translate:0 0}to{translate:0 -2px}}
+@media(orientation:landscape){
+.characters{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
+.toon,.neha-toon{height:83%;width:clamp(170px,28vw,330px)}
+.bed-front{height:22%}
+.captionbox{bottom:calc(60px + env(safe-area-inset-bottom))}
+}
+@media(max-width:560px){
+.player.open{padding:0}.scene{inset:0;width:100vw;height:100vh;height:100dvh}
+.characters{grid-template-columns:1fr;grid-template-rows:1.08fr .92fr}
+.toon,.neha-toon{width:clamp(180px,54vw,290px);height:87%;bottom:2%}
+.toon-head{height:54%}.neha-toon .toon-head{height:54%}
+.bed-front{height:25%}
+.captionbox{left:3%;right:3%;min-height:82px}
+.room-label{font-size:7px}
+}
+
 </style></head>
 <body>
 <main class="hub" id="hub">
@@ -201,17 +298,18 @@
 const $=id=>document.getElementById(id),player=$('player'),scene=$('scene'),line=$('line'),speaker=$('speaker'),progress=$('progress');
 let timers=[],audioCtx=null,playing=false,index=0;
 const scenes=[
-{who:'NARRATOR',text:'रात के 2 बजे... नेहा अपने भाई राहुल से वीडियो कॉल पर बात कर रही थी।',act:()=>{}},
-{who:'NEHA',text:'भैया... मेरे कमरे के बाहर कोई खड़ा है।',act:()=>{$('nehaPerson').classList.add('fright')}},
-{who:'RAHUL',text:'दरवाज़ा मत खोलना, नेहा। मैं फोन पर हूँ।',act:()=>{$('rahulPerson').classList.add('turn')}},
-{who:'SFX',text:'तभी राहुल के कमरे के बाहर भी कदमों की आवाज़ आई...',act:()=>{scene.classList.add('knock');knockSound()}},
-{who:'RAHUL',text:'नेहा... तुम्हारे बाहर अभी भी कोई है?',act:()=>{}},
-{who:'NEHA',text:'हाँ भैया... वो हिल भी नहीं रहा।',act:()=>{$('shadow').classList.add('show')}},
-{who:'NEHA',text:'भैया... फिर मेरे दरवाज़े के नीचे ये परछाईं किसकी है?',act:()=>{$('nehaDoor').classList.add('opening');knockSound()}},
-{who:'NARRATOR',text:'राहुल ने स्क्रीन पर देखा... तभी उसके अपने कमरे का दरवाज़ा धीरे-धीरे खुलने लगा।',act:()=>{$('shadow').classList.add('show');$('rahulDoor').classList.add('opening');scene.classList.add('flash');knockSound()}},
-{who:'END',text:'राहुल के पीछे... आखिर कौन था?',act:()=>{playing=false;line.textContent='PART 01 END';speaker.textContent='आखिरी वीडियो कॉल';}}
+{who:'NARRATOR',text:'रात के 2 बजे... नेहा अपने कमरे में बिस्तर पर बैठी राहुल से वीडियो कॉल कर रही थी।',act:()=>{ }},
+{who:'NEHA',text:'भैया... मेरे कमरे के बाहर कोई खड़ा है।',act:()=>{$('nehaPerson').classList.add('fright');scene.classList.add('door-beat');}},
+{who:'RAHUL',text:'घबराना मत। दरवाज़े से दूर रहो, मैं फोन पर हूँ।',act:()=>{$('rahulPerson').classList.add('concerned');}},
+{who:'SFX',text:'तभी... नेहा के दरवाज़े पर तीन धीमी दस्तक हुईं।',act:()=>{scene.classList.add('knock');$('nehaPerson').classList.add('shaking');knockSound();}},
+{who:'NEHA',text:'भैया... मैंने दरवाज़ा नहीं खोला। लेकिन नीचे कोई परछाईं हिल रही है।',act:()=>{$('nehaPerson').classList.add('fright','lookback');$('nehaPerson').closest('.call').querySelector('.horror-shadow').classList.add('show');}},
+{who:'RAHUL',text:'कैमरा दरवाज़े की तरफ मत करना... बस मेरी बात सुनती रहो।',act:()=>{$('rahulPerson').classList.add('concerned');$('rahulPerson').classList.add('speaking');}},
+{who:'SFX',text:'उसी पल राहुल के कमरे से भी तीन दस्तक सुनाई दीं।',act:()=>{scene.classList.add('horror-beat','knock');$('rahulPerson').classList.add('fright','shaking');$('rahulPerson').closest('.call').querySelector('.horror-shadow').classList.add('show');knockSound();}},
+{who:'NEHA',text:'भैया... आपके पीछे भी कोई है क्या?',act:()=>{$('nehaPerson').classList.add('fright');$('rahulPerson').classList.add('lookback');}},
+{who:'NARRATOR',text:'राहुल ने पीछे देखने की हिम्मत की... और उसके कमरे का दरवाज़ा अपने आप धीरे-धीरे खुलने लगा।',act:()=>{$('rahulDoor').classList.add('opening');$('rahulPerson').classList.add('fright','shaking');scene.classList.add('final-beat','flash');knockSound();}},
+{who:'END',text:'तभी राहुल के अपने कमरे का दरवाज़ा पूरी तरह खुल गया। PART 01 END.',act:()=>{playing=false;speaker.textContent='आखिरी वीडियो कॉल';}}
 ];
-const durations=[2600,2500,2300,2600,2200,2300,2600,3300,3000];
+const durations=[2600,2700,2600,2300,3000,2800,2600,2600,3900,1800];
 function sound(freq=75,len=.5){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!audioCtx)audioCtx=new C();if(audioCtx.state==='suspended')audioCtx.resume();const t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(Math.max(25,freq*.48),t+len);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+len)}catch(e){}}
 function knockSound(){sound(95,.32)}
 function clear(){timers.forEach(clearTimeout);timers=[]}
@@ -219,12 +317,12 @@ function show(i){if(!playing)return;index=i;const s=scenes[i];speaker.textConten
 const n=$('nehaPerson'),r=$('rahulPerson');[n,r].forEach(p=>p.classList.remove('speaking','fright','turn','concerned','listening'));
 if(s.who==='NEHA'){n.classList.add('speaking');r.classList.add('listening')}
 if(s.who==='RAHUL'){r.classList.add('speaking');n.classList.add('listening')}
-if(i===1||i===5||i===6){n.classList.add('fright');$('nehaPerson').closest('.call').querySelector('.horror-shadow').classList.toggle('show',i>=5)}
-if(i===2||i===4){r.classList.add('concerned')}
-if(i>=3){scene.classList.add('horror-beat');if(i===3||i===7){$('rahulPerson').closest('.call').querySelector('.horror-shadow').classList.add('show')}}
+if(i===1||i===3||i===4||i===7){n.classList.add('fright');if(i>=4)$('nehaPerson').closest('.call').querySelector('.horror-shadow').classList.add('show')}
+if(i===2||i===5){r.classList.add('concerned')}
+if(i>=3){scene.classList.add('horror-beat');if(i>=6)$('rahulPerson').closest('.call').querySelector('.horror-shadow').classList.add('show')}
 progress.style.width=((i+1)/scenes.length*100)+'%';s.act();if(i===3||i===8)sound(58,.7);if(i<scenes.length-1){timers.push(setTimeout(()=>show(i+1),durations[i]))}else{playing=false;timers.push(setTimeout(()=>{speaker.textContent='';line.textContent='';},1200))}}
-function reset(){clear();playing=true;index=0;progress.style.width='0';$('shadow').classList.remove('show');$('nehaDoor').classList.remove('opening');$('rahulDoor').classList.remove('opening');$('nehaPerson').classList.remove('fright');$('rahulPerson').classList.remove('turn');scene.classList.remove('dark','knock','flash','horror-beat');document.querySelectorAll('.horror-shadow').forEach(x=>x.classList.remove('show'));show(0)}
-$('play').addEventListener('click',async()=>{player.classList.add('open');document.body.style.overflow='hidden';try{if(player.requestFullscreen)await player.requestFullscreen()}catch(e){}sound(65,.4);reset()});
+function reset(){clear();playing=true;index=0;progress.style.width='0';$('shadow').classList.remove('show');$('nehaDoor').classList.remove('opening');$('rahulDoor').classList.remove('opening');$('nehaPerson').className='toon neha-toon';$('rahulPerson').className='toon rahul-toon';scene.classList.remove('dark','knock','flash','horror-beat','door-beat','final-beat');document.querySelectorAll('.horror-shadow').forEach(x=>x.classList.remove('show'));show(0)}
+$('play').addEventListener('click',async()=>{player.classList.add('open');document.body.style.overflow='hidden';try{if(player.requestFullscreen)await player.requestFullscreen({navigationUI:'hide'})}catch(e){}try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('portrait')}catch(e){}sound(65,.4);reset()});
 player.addEventListener('click',()=>{if(!playing){sound(65,.4);reset()}});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&player.classList.contains('open')){player.classList.remove('open');document.body.style.overflow='';clear();playing=false}});
 })();
