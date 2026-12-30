@@ -578,6 +578,57 @@ linear-gradient(90deg,#09070d 0 10%,#211820 10% 12%,#34242c 12% 88%,#110c13 88% 
  .cut-room.rahul-location .cut-door{left:22%;width:35%;transform:translateX(-50%) perspective(700px) rotateY(5deg)}
  .cut-room.door-close .cut-door,.cut-room.door-open .cut-door{width:74vw;top:7%;bottom:12%}
 }
+
+/* REGRESSION REPAIR — keep both callers visible during every horror beat */
+.scene.cinematic-shot .phone-shell{opacity:1!important;filter:none!important;pointer-events:auto!important}
+.scene.cinematic-shot .cinema-cut{opacity:1;visibility:visible;inset:auto;left:auto;right:3.5%;top:calc(clamp(38px,5.5vh,54px) + 5%);bottom:auto;width:min(43vw,360px);height:min(34vh,260px);border:2px solid #c7a1ad;border-radius:12px;overflow:hidden;box-shadow:0 12px 38px #000d,0 0 0 1px #ffffff22;transform:none;z-index:14;background:#050308}
+.scene.cinematic-shot .cut-room{inset:0;animation:none!important;transform:none!important}
+.scene.cinematic-shot .cut-vignette{border-radius:10px}
+.scene.cinematic-shot .chapter{opacity:1}
+.scene.cinematic-shot .characters{filter:none;transform:none}
+.scene.cinematic-shot .call{opacity:1;filter:none}
+.scene.cinematic-shot .call-face-neha .call.rahul-room,
+.scene.cinematic-shot .call-face-rahul .call.neha-room{filter:brightness(.72)}
+.scene.shot-neha-presence .cinema-cut{left:auto;right:3.5%;top:calc(clamp(38px,5.5vh,54px) + 5%);width:min(43vw,360px);height:min(34vh,260px)}
+.scene.shot-neha-presence .cut-figure{opacity:.92;filter:blur(1.5px);transform:translateX(-50%) scale(1.04)}
+.scene.shot-neha-presence .cut-shadow{opacity:1}
+.scene.shot-neha-presence .cut-lamp{animation:flicker .24s steps(1) infinite}
+.scene.shot-neha-presence .cut-door{transform:translateX(-50%) perspective(700px) rotateY(-4deg)}
+.scene.shot-rahul-open .cinema-cut{left:auto;right:3.5%;top:calc(clamp(38px,5.5vh,54px) + 5%);width:min(43vw,360px);height:min(34vh,260px)}
+.scene.shot-rahul-open .cut-door{transform-origin:left center;animation:door-slow-open 4.4s cubic-bezier(.18,.68,.18,1) both}
+.scene.shot-rahul-open .cut-gap{opacity:1}
+.scene.shot-rahul-open .cut-figure{opacity:.7;filter:blur(5px)}
+.scene.shot-rahul-handle .cut-door{transform-origin:left center}
+.scene.shot-rahul-handle .cut-knob{animation:handle-turn .8s ease-in-out 3}
+.scene.shot-rahul-handle .cut-door{animation:door-rattle .18s 5}
+.toon{transform:translateX(-50%);transform-origin:50% 100%}
+.toon-head{top:1%;height:54%;transform-origin:50% 52%;will-change:translate}
+.toon.speaking .toon-head{animation:head-speech-stable .55s ease-in-out infinite alternate}
+.toon.fright .toon-head{top:1%;transform:none}
+.toon.fright.speaking .toon-head{animation:head-speech-stable .55s ease-in-out infinite alternate}
+.toon.lookback .toon-head{transform:rotate(5deg)}
+.toon-phone{left:50%;top:69%;transform:translateX(-50%) rotate(-3deg)}
+.toon-arm.left{left:18%;top:66%;transform:rotate(-36deg);transform-origin:top center}
+.toon-arm.right{right:18%;top:66%;transform:rotate(36deg);transform-origin:top center}
+.toon-hand.left{left:32%;top:78%}.toon-hand.right{right:32%;top:78%}
+@keyframes head-speech-stable{from{translate:0 0}to{translate:0 -1.5px}}
+@keyframes door-slow-open{0%{transform:translateX(-50%) perspective(900px) rotateY(0deg)}100%{transform:translateX(-50%) perspective(900px) rotateY(-68deg)}}
+@media(max-width:560px){
+ .scene.cinematic-shot .cinema-cut{top:calc(clamp(38px,5.5vh,54px) + 5%);right:3%;width:40vw;height:22vh;min-height:120px;border-radius:9px}
+ .scene.shot-neha-presence .cinema-cut,.scene.shot-rahul-open .cinema-cut{right:3%;width:40vw;height:22vh}
+ .scene.cinematic-shot .cut-door{width:54%;top:9%;bottom:13%;border-width:6px}
+ .scene.cinematic-shot .cut-wall{inset:0 0 20%}
+ .scene.cinematic-shot .cut-lamp{top:4%}
+ .scene.cinematic-shot .cut-floor{height:30%}
+ .toon,.neha-toon{width:clamp(165px,50vw,270px);height:82%;bottom:2%}
+ .toon-head{height:54%;top:1%}
+ .toon-phone{width:23%;height:20%;top:69%}
+ .toon-arm.left{left:15%;top:66%}.toon-arm.right{right:15%;top:66%}
+ .toon-hand.left{left:30%;top:78%}.toon-hand.right{right:30%;top:78%}
+}
+@media(orientation:landscape){
+ .scene.cinematic-shot .cinema-cut{width:min(34vw,340px);height:35vh;top:calc(clamp(38px,5.5vh,54px) + 5%);right:2%}
+}
 </style></head>
 <body>
 <main class="hub" id="hub">
@@ -643,11 +694,11 @@ function setShot(kind){
  if(kind==='neha-knock'){room.classList.add('neha-location','door-close');scene.classList.add('shot-neha-door','shot-neha-knock')}
  if(kind==='neha-door'){room.classList.add('neha-location','door-close');scene.classList.add('shot-neha-door')}
  if(kind==='neha-shadow'){room.classList.add('neha-location','door-close');scene.classList.add('shot-shadow','shot-neha-shadow')}
- if(kind==='neha-presence'){room.classList.add('neha-location','door-close');scene.classList.add('shot-neha-door','shot-neha-presence')}
+ if(kind==='neha-presence'){room.classList.add('neha-location','door-close');scene.classList.add('cinematic-shot','shot-neha-door','shot-neha-presence');cut.classList.add('active')}
  if(kind==='rahul-wide'){room.classList.add('rahul-location');scene.classList.add('shot-rahul-wide')}
  if(kind==='rahul-knock'){room.classList.add('rahul-location','door-close');scene.classList.add('shot-rahul-door','shot-rahul-knock')}
  if(kind==='rahul-handle'){room.classList.add('rahul-location','door-close');scene.classList.add('shot-rahul-door','shot-rahul-handle')}
- if(kind==='rahul-open'||kind==='end'){room.classList.add('rahul-location','door-open');scene.classList.add('shot-open','shot-rahul-open')}
+ if(kind==='rahul-open'||kind==='end'){room.classList.add('rahul-location','door-open');scene.classList.add('cinematic-shot','shot-open','shot-rahul-open');cut.classList.add('active')}
 }
 function setTalk(who){N.classList.toggle('speaking',who==='NEHA');R.classList.toggle('speaking',who==='RAHUL')}
 function show(i,id){if(!playing||id!==runId)return;const s=shots[i];speaker.textContent=s.who;line.textContent=s.text;setShot(s.kind);setFace(s.face);setTalk(s.who);if(s.sound)sound(s.sound);progress.style.width=((i+1)/shots.length*100)+'%';if(i<shots.length-1)timers.push(setTimeout(()=>show(i+1,id),s.ms));else timers.push(setTimeout(()=>{playing=false;line.textContent='PART 01 END';speaker.textContent='SONIC HORROR HUB'},s.ms))}
