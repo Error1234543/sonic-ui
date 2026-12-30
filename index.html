@@ -650,7 +650,7 @@ function setShot(kind){
  if(kind==='rahul-open'||kind==='end'){room.classList.add('rahul-location','door-open');scene.classList.add('shot-open','shot-rahul-open')}
 }
 function setTalk(who){N.classList.toggle('speaking',who==='NEHA');R.classList.toggle('speaking',who==='RAHUL')}
-function show(i,id){if(!playing||id!==runId)return;const s=shots[i];setTalk(s.who);speaker.textContent=s.who;line.textContent=s.text;setShot(s.kind);setFace(s.face);if(s.sound)sound(s.sound);progress.style.width=((i+1)/shots.length*100)+'%';if(i<shots.length-1)timers.push(setTimeout(()=>show(i+1,id),s.ms));else timers.push(setTimeout(()=>{playing=false;line.textContent='PART 01 END';speaker.textContent='SONIC HORROR HUB'},s.ms))}
+function show(i,id){if(!playing||id!==runId)return;const s=shots[i];speaker.textContent=s.who;line.textContent=s.text;setShot(s.kind);setFace(s.face);setTalk(s.who);if(s.sound)sound(s.sound);progress.style.width=((i+1)/shots.length*100)+'%';if(i<shots.length-1)timers.push(setTimeout(()=>show(i+1,id),s.ms));else timers.push(setTimeout(()=>{playing=false;line.textContent='PART 01 END';speaker.textContent='SONIC HORROR HUB'},s.ms))}
 function reset(){clear();runId++;playing=true;progress.style.width='0';resetFaces();setTalk('');show(0,runId)}
 $('play').addEventListener('click',async()=>{player.classList.add('open');document.body.style.overflow='hidden';try{if(player.requestFullscreen)await player.requestFullscreen({navigationUI:'hide'})}catch(e){}try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('portrait')}catch(e){}sound('low');reset()});
 player.addEventListener('click',()=>{if(!playing){sound('low');reset()}});
