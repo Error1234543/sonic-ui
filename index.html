@@ -23,7 +23,8 @@
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),player=$('player'),screen=$('screen'),visual=$('visual'),split=$('split'),inset=$('inset'),sub=$('subtitles'),barFill=$('barFill'),clock=$('clock'),endTitle=$('endTitle');
-let index=0,elapsed=0,startedAt=0,raf=0,paused=false,muted=false,subOn=true,ctx=null,master=null,autoHide=null;\nconst mediaManifest={}; // Example: {0:'assets/scenes/scene-01.mp4',1:'assets/scenes/scene-02.webm'}
+let index=0,elapsed=0,startedAt=0,raf=0,paused=false,muted=false,subOn=true,ctx=null,master=null,autoHide=null;
+const mediaManifest={}; // Example: {0:'assets/scenes/scene-01.mp4',1:'assets/scenes/scene-02.webm'}
 const scenes=[
 {title:'SCENE 01 · NIGHT INTRODUCTION',duration:12,focus:'both',subtitle:'रात के करीब 2 बजे। नेहा अपने कमरे में बैठी राहुल से वीडियो कॉल पर बात कर रही थी।',speaker:'वर्णन',visual:'intro',audio:'ambience'},
 {title:'SCENE 02 · NEHA GOES SILENT',duration:9,focus:'neha',subtitle:'राहुल: “क्या हुआ?”',speaker:'राहुल',visual:'neha-close',audio:'tension',dialogue:'क्या हुआ?'},
